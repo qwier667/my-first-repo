@@ -1,0 +1,110 @@
+{
+  "info": {
+    "_postman_id": "d8e288d6-3f39-4f42-9c2a-5cc1ddc02001",
+    "name": "造口随访项目 · 环境与Mock验证",
+    "description": "GET /health 为开发环境自检项；两个 POST 为无 Key Mock 的联调验证。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET mock-ai health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('mock mode requires no API key', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.status).to.eql('ok');",
+              "  pm.expect(data.apiKeyRequired).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8787/health",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8787",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "POST mock answer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('answer is explicitly mock', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.mode).to.eql('mock');",
+              "  pm.expect(data.blocked).to.eql(false);",
+              "  pm.expect(data.answer).to.include('Mock 演示');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"question\":\"造口袋多久更换一次？\"}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8787/api/ai/answer",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8787",
+          "path": ["api", "ai", "answer"]
+        }
+      }
+    },
+    {
+      "name": "POST emergency interception",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('emergency is blocked and handed to human', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.blocked).to.eql(true);",
+              "  pm.expect(data.needHuman).to.eql(true);",
+              "  pm.expect(data.answer).to.include('立即就医');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"question\":\"造口大出血并且晕厥怎么办？\"}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8787/api/ai/answer",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8787",
+          "path": ["api", "ai", "answer"]
+        }
+      }
+    }
+  ]
+}

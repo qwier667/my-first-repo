@@ -1,0 +1,38 @@
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+application-local.yml
+application-local.yaml
+application-*.properties
+
+# Private keys / credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Java / Maven
+target/
+*.class
+*.log
+
+# Node
+node_modules/
+npm-debug.log*
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json.example
+.DS_Store
+Thumbs.db
+
+# Runtime data
+logs/
+tmp/
+*.pid

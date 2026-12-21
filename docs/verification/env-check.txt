@@ -1,0 +1,31 @@
+﻿JDK 17:      [LOCAL_WORKSPACE]\tools\runtime\jdk17\jdk-17.0.21.1+2
+MySQL 8:     [LOCAL_WORKSPACE]\tools\runtime\mysql8\mysql-8.0.46-winx64 (port 3307)
+Local .env:  loaded/ignored by git
+
+=== JDK 17 (project environment) ===
+openjdk version "17.0.21.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16059596 (build 17.0.21.1+2-LTS)
+OpenJDK 64-Bit Server VM Microsoft-16059596 (build 17.0.21.1+2-LTS, mixed mode, sharing)
+
+=== Maven (running on project JDK) ===
+Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+Maven home: [MAVEN_HOME]\apache-maven-3.9.12
+Java version: 17.0.21.1, vendor: Microsoft, runtime: [LOCAL_WORKSPACE]\tools\runtime\jdk17\jdk-17.0.21.1+2
+Default locale: zh_CN, platform encoding: GBK
+
+=== Node / npm ===
+v24.9.0
+11.6.0
+
+=== MySQL 8 isolated instance ===
+3307 listening, PID 2144
+8.0.46	3307	stoma_app@127.0.0.1	stoma_followup
+
+=== Postman ===
+Postman 12.41.7 installed at C:\Users\[user]\AppData\Local\Postman\Postman.exe
+
+=== Git / remote ===
+git version 2.45.1.windows.1
+qwier667
+qwier667@users.noreply.github.com
+e4c12df chore: initialize project env and no-key AI mock

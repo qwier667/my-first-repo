@@ -32,3 +32,36 @@ node mock-ai/smoke-test.mjs
 ```
 
 该 Mock 仅用于开发联调，不是医疗服务，也不能替代医护人员的评估与处置。正式接入通义千问 API 时再切换到真实 Provider；没有 Key 时必须显式处于 Mock/降级模式。
+
+## 本地项目环境（不覆盖系统默认版本）
+
+本机同时保留原有 JDK 21 / MySQL 5.7；本项目另用便携环境：
+
+- Microsoft Build of OpenJDK **17.0.21.1**
+- Apache Maven **3.9.12**
+- MySQL Community Server **8.0.46**（仅监听 `127.0.0.1:3307`，数据目录独立）
+- Node.js **v24.9.0** / npm **11.6.0**
+- Postman **12.41.7**（并已用 Postman 的 Newman CLI 执行 Collection）
+
+在 PowerShell 中激活项目环境（注意前面的点号，表示写入当前会话）：
+
+```powershell
+. .\scripts\env.ps1
+java -version     # 17.0.21.1
+mvn -v            # Java version: 17.0.21.1
+```
+
+MySQL 8.0 独立实例的启动／停止脚本：
+
+```powershell
+.\scripts\mysql8-start.ps1
+.\scripts\mysql8-stop.ps1
+```
+
+数据库连接账号、密码与 Mock 地址只保存在本地 `.env`（已被 `.gitignore` 忽略）；仓库中只有 `.env.example` 的占位值。
+
+复核本机环境：
+
+```powershell
+.\scripts\check-env.ps1
+```

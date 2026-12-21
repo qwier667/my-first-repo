@@ -1,0 +1,5 @@
+MySQL 8 isolated instance verification
+timestamp=2026-12-21 11:03:58
+exit_code=0
+query=SELECT VERSION(), @@port, CURRENT_USER(), DATABASE();
+8.0.46	3307	stoma_app@127.0.0.1	stoma_followup

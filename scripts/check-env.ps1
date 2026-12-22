@@ -19,6 +19,14 @@ $mysqlArgs = @("--protocol=TCP", "-h", $env:MYSQL8_HOST, "-P", $env:MYSQL8_PORT,
 $mysqlOut = & $mysqlExe @mysqlArgs 2>$null
 Write-Host ($mysqlOut -join "`n")
 
+Write-Host "`n=== Mock AI service ===" -ForegroundColor Cyan
+try {
+  $health = Invoke-RestMethod -Uri "http://$($env:MOCK_AI_HOST):$($env:MOCK_AI_PORT)/health" -TimeoutSec 4
+  Write-Host ("mode=$($health.mode); apiKeyRequired=$($health.apiKeyRequired); status=$($health.status)")
+} catch {
+  Write-Host "Mock AI is not running. Start it with .\scripts\mock-ai-start.ps1"
+}
+
 Write-Host "`n=== Postman ===" -ForegroundColor Cyan
 $postman = Join-Path $env:LOCALAPPDATA "Postman\Postman.exe"
 if (Test-Path -LiteralPath $postman) {

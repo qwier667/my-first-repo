@@ -58,6 +58,15 @@ MySQL 8.0 独立实例的启动／停止脚本：
 .\scripts\mysql8-stop.ps1
 ```
 
+AI Mock 同样提供独立于 Harness 的启动／停止脚本（启动后关闭终端也继续运行）：
+
+```powershell
+.\scripts\mock-ai-start.ps1
+.\scripts\mock-ai-stop.ps1
+```
+
+电脑重启后，按需重新运行这两个 start 脚本即可；`.\scripts\check-env.ps1` 会同时复核 MySQL 8 与 Mock 服务。
+
 数据库连接账号、密码与 Mock 地址只保存在本地 `.env`（已被 `.gitignore` 忽略）；仓库中只有 `.env.example` 的占位值。
 
 复核本机环境：

@@ -18,8 +18,11 @@ v24.9.0
 11.6.0
 
 === MySQL 8 isolated instance ===
-3307 listening, PID 12136
+3307 listening, PID 9644
 8.0.46	3307	stoma_app@127.0.0.1	stoma_followup
+
+=== Mock AI service ===
+mode=mock; apiKeyRequired=False; status=ok
 
 === Postman ===
 Postman 12.41.7 installed at C:\Users\[user]\AppData\Local\Postman\Postman.exe
@@ -28,4 +31,4 @@ Postman 12.41.7 installed at C:\Users\[user]\AppData\Local\Postman\Postman.exe
 git version 2.45.1.windows.1
 qwier667
 qwier667@users.noreply.github.com
-61416a3 chore: verify portable JDK17 and isolated MySQL8 environment
+78a1de3 docs: record resolved development environment checks

@@ -4,6 +4,16 @@
 
 本项目涉及医疗业务场景，**只允许使用自造演示数据**。禁止提交真实患者姓名、手机号、住院号、病历、数据库连接串和 API Key。
 
+## 界面原型设计（pen.dev）
+
+- [原型索引页](prototype/index.html)：浏览器直接打开，可放大查看 8 个界面。
+- [pen.dev 可编辑源文件](prototype/stoma-followup-prototype.pen)：在 VS Code 中安装并启用 pen.dev 后打开。
+- [2× PNG 导出](prototype/exports/)：5 个桌面界面 + 3 个患者端 H5 界面。
+- [原型说明](prototype/README.md)：界面清单、设计规范、页面编号与 FR 映射。
+- [更新后的《架构和系统设计》](docs/design/architecture-interface-design.docx)：第 10 节已替换为 pen.dev 主要界面原型（PDF 副本同目录）。
+
+所有界面中的姓名、手机号、日期与统计数字均为虚构演示数据；绑定二维码为原型示意图形。
+
 ## 已准备的环境辅助文件
 
 - `.gitignore`：忽略本地环境文件、密钥、构建产物与 IDE 临时文件。
